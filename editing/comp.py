@@ -63,6 +63,7 @@ def hook_img():
     return l1,l2
 HOOK1,HOOK2=hook_img()
 LBL_BOX=pill("PAKEJ PANDUAN BELAJAR",ANTON(66)); LBL_BEG=pill("LENGKAP UNTUK BEGINNER",ANTON(62),WH,(220,30,30),36,14)
+LBL_BAS=pill("DARI BASIC SAMPAI ADVANCE",ANTON(76),BK,Y,40,18)
 LBL_EB=pill("E-BOOK PANDUAN",ANTON(66)); LBL_VP=pill("VIDEO PANDUAN STEP-BY-STEP",ANTON(60))
 LBL_FB=pill("FEEDBACK & HASIL STUDENT",ANTON(62))
 CTA_P=pill("DAPATKAN SEKARANG!",ANTON(70),BK,Y,40,16)
@@ -172,6 +173,9 @@ def render(t,fr):
     w_=win(t,*EV['beginner'],0.3,0.15)
     if w_:
         pi,po=w_; put(fr,LBL_BEG,W/2,1265,eob(pi)*(1+0.03*math.sin(t*12)),min(1,pi*4)*po,rot=-3)
+    w_=win(t,*EV['basic'],0.3,0.15)
+    if w_:
+        pi,po=w_; put(fr,LBL_BAS,W/2,330,eob(pi)*(1+0.03*math.sin(t*10)),min(1,pi*4)*po,rot=-2*math.sin(t*3))
     # ---- ebook ----
     w_=win(t,*EV['ebook'],0.3,0.12)
     if w_:

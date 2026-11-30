@@ -2,12 +2,12 @@ import json
 exec(open('/tmp/claude-0/-home-user-video-ads-KIT-VIDEO-AI-BEGINNER-Atok--Facebook/37d72c8a-7ab4-520d-b964-1ae28a17451d/scratchpad/work/edl.py').read())
 W=json.load(open('/tmp/claude-0/-home-user-video-ads-KIT-VIDEO-AI-BEGINNER-Atok--Facebook/37d72c8a-7ab4-520d-b964-1ae28a17451d/scratchpad/work/words.json'))
 # caption text following the transcript (index-aligned with whisper words); "" merges into previous word
-TXT={1:"KORANG NAK BUAT VIDEO AI MACAM ATOK NI? TAPI TAK TAHU CARA NAK BUAT? DAPATKAN PAKEJ PANDUAN BELAJAR NI. DALAM NI LENGKAP UNTUK BEGINNER!",
+TXT={1:"KORANG NAK BUAT VIDEO AI? TAPI TAK TAHU CARA NAK BUAT? DAPATKAN PAKEJ PANDUAN BELAJAR NI. DALAM NI LENGKAP UNTUK BEGINNER. BASIC SAMPAI ADVANCE KORANG BELAJAR!",
      2:"KORANG AKAN BELAJAR DALAM BENTUK E-BOOK DAN VIDEO PANDUAN. SO KORANG BOLEH BELAJAR SAMPAI FAHAM. MASIH TAK FAHAM? JANGAN RISAU, GROUP SUPPORT DISEDIAKAN!",
      3:"LEPASTU, _ YANG MENARIKNYA, PAKEJ NI BAYAR SEKALI DAN BOLEH GUNA SAMPAI BILA-BILA! _ SIAP DAPAT UPDATE PERCUMA KALAU ADA PERUBAHAN CARA ATAU TUTORIAL BARU. BOLEH JANA DUIT SEMULA DENGAN JOIN JADI AFFILIATE SAYA!",
      4:"TENGOK NI HASIL STUDENT YANG BELAJAR DENGAN PAKEJ NI. PADU KAN? KALAU KORANG PUN NAK, TEKAN BUTTON BAHAGIAN BAWAH NI!"}
-CH={1:[3,2,3,3,3,1,4,3,2],2:[3,3,3,3,3,3,2,3],3:[2,2,4,3,3,4,4,3,4,3,2],4:[2,2,2,3,2,4,2,3]}
-KEY={"AI","ATOK","PAKEJ","BEGINNER!","E-BOOK","VIDEO","PANDUAN.","FAHAM.","GROUP","SUPPORT","SEKALI","BILA-BILA!","PERCUMA","JANA","DUIT","AFFILIATE","PADU","BUTTON","FAHAM?","STUDENT"}
+CH={1:[3,2,3,3,1,4,3,2,3,2],2:[3,3,3,3,3,3,2,3],3:[2,2,4,3,3,4,4,3,4,3,2],4:[2,2,2,3,2,4,2,3]}
+KEY={"AI","AI?","BEGINNER.","BASIC","ADVANCE","ATOK","PAKEJ","BEGINNER!","E-BOOK","VIDEO","PANDUAN.","FAHAM.","GROUP","SUPPORT","SEKALI","BILA-BILA!","PERCUMA","JANA","DUIT","AFFILIATE","PADU","BUTTON","FAHAM?","STUDENT"}
 CAPS=[]  # list of chunks: dict(start,end,words=[(text,s,e,key)])
 for sc in (1,2,3,4):
     toks=TXT[sc].split(); ws=W[str(sc)]; assert len(toks)==len(ws),(sc,len(toks),len(ws))
@@ -39,8 +39,9 @@ def sstart(sc): return [s['o'] for s in SEGS if s['scene']==sc][0]
 # ---- overlay events (output seconds) ----
 EV=dict(
  hook=(0.0,2.75),
- box=(w(1,'PAKEJ')-0.05, send(1)),
- beginner=(w(1,'LENGKAP'), send(1)),
+ box=(w(1,'PAKEJ')-0.05, w(1,'BASIC')),
+ beginner=(w(1,'LENGKAP'), w(1,'BASIC')),
+ basic=(w(1,'BASIC'), send(1)),
  ebook=(w(2,'BENTUK'), w(2,'VIDEO')),
  panduan=(w(2,'VIDEO'), w(2,'MASIH')-0.05),
  support=(w(2,'JANGAN'), send(2)),
